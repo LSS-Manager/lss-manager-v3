@@ -1053,14 +1053,13 @@
                     personnel_position
                 ).map(x => parseInt(x.innerText));
                 SETTINGS.neededPersonnel &&
-                    (document.querySelector(
-                        'dl'
-                    ).innerHTML += `<dt><strong>${I18n.t(
-                        'lssm.extendedBuilding.neededPersonnel'
-                    )}:</strong></dt><dd>${personnels.reduce(
-                        (a, b) => a + b,
-                        0
-                    )}</dd>`);
+                    (document.querySelector('dl').innerHTML +=
+                        `<dt><strong>${I18n.t(
+                            'lssm.extendedBuilding.neededPersonnel'
+                        )}:</strong></dt><dd>${personnels.reduce(
+                            (a, b) => a + b,
+                            0
+                        )}</dd>`);
                 if (SETTINGS.assignedWorkers || !SETTINGS.currentCrew) {
                     add_style(`
 .personnel_values,
@@ -1399,60 +1398,52 @@
         }
     };
     const apply_types = () => {
-        fetch('/api/vehicles')
-            .then(response => response.json())
-            .then(vehicle_list => {
-                let vehicles = {};
-                let building_vehicles = document.querySelectorAll(
-                    '#vehicle_table tbody tr'
+        lssm.apiRequest('vehicles', true, vehicle_list => {
+            let vehicles = {};
+            let building_vehicles = document.querySelectorAll(
+                '#vehicle_table tbody tr'
+            );
+            let building_vehicle_ids = Array.from(building_vehicles).map(x =>
+                parseInt(
+                    x
+                        .querySelector('a[href^="/vehicles/"]:not(.btn)')
+                        .href.replace(/\D+/g, '')
+                )
+            );
+            for (let vehicle in vehicle_list) {
+                if (!vehicle_list.hasOwnProperty(vehicle)) continue;
+                if (
+                    building_vehicle_ids.indexOf(vehicle_list[vehicle].id) ===
+                    -1
+                )
+                    continue;
+                vehicles[vehicle_list[vehicle].id] = vehicle_list[vehicle];
+            }
+            let title_node = document.createElement('th');
+            title_node.innerText = I18n.t('lssm.extendedBuilding.vehicleType');
+            document
+                .querySelector('#vehicle_table thead tr th:first-of-type')
+                .insertAdjacentElement('afterend', title_node);
+            for (let index in building_vehicles) {
+                if (!building_vehicles.hasOwnProperty(index)) continue;
+                let type_node = document.createElement('td');
+                building_vehicles[index]
+                    .querySelector('td:first-of-type')
+                    .insertAdjacentElement('afterend', type_node);
+                let vehicle = vehicles[building_vehicle_ids[index]];
+                let vehicle_type = lssm.carsById[vehicle.vehicle_type][0];
+                type_node.insertAdjacentHTML(
+                    'beforeend',
+                    `<a class="btn btn-default btn-xs disabled">${vehicle_type}</a>`
                 );
-                let building_vehicle_ids = Array.from(building_vehicles).map(
-                    x =>
-                        parseInt(
-                            x
-                                .querySelector(
-                                    'a[href^="/vehicles/"]:not(.btn)'
-                                )
-                                .href.replace(/\D+/g, '')
-                        )
-                );
-                for (let vehicle in vehicle_list) {
-                    if (!vehicle_list.hasOwnProperty(vehicle)) continue;
-                    if (
-                        building_vehicle_ids.indexOf(
-                            vehicle_list[vehicle].id
-                        ) === -1
-                    )
-                        continue;
-                    vehicles[vehicle_list[vehicle].id] = vehicle_list[vehicle];
-                }
-                let title_node = document.createElement('th');
-                title_node.innerText = I18n.t(
-                    'lssm.extendedBuilding.vehicleType'
-                );
-                document
-                    .querySelector('#vehicle_table thead tr th:first-of-type')
-                    .insertAdjacentElement('afterend', title_node);
-                for (let index in building_vehicles) {
-                    if (!building_vehicles.hasOwnProperty(index)) continue;
-                    let type_node = document.createElement('td');
-                    building_vehicles[index]
-                        .querySelector('td:first-of-type')
-                        .insertAdjacentElement('afterend', type_node);
-                    let vehicle = vehicles[building_vehicle_ids[index]];
-                    let vehicle_type = lssm.carsById[vehicle.vehicle_type][0];
+                vehicle.vehicle_type_caption &&
                     type_node.insertAdjacentHTML(
                         'beforeend',
-                        `<a class="btn btn-default btn-xs disabled">${vehicle_type}</a>`
+                        `<a class="btn btn-default btn-xs disabled">${vehicle.vehicle_type_caption}</a>`
                     );
-                    vehicle.vehicle_type_caption &&
-                        type_node.insertAdjacentHTML(
-                            'beforeend',
-                            `<a class="btn btn-default btn-xs disabled">${vehicle.vehicle_type_caption}</a>`
-                        );
-                }
-                if (!document.querySelector('#map')) render_default();
-            });
+            }
+            if (!document.querySelector('#map')) render_default();
+        });
     };
 
     if (
