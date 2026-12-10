@@ -480,7 +480,7 @@
 
     function createExtension() {
         $.ajax({
-            url: '/api/credits',
+            url: '/api/userinfo',
             headers: {
                 'X-LSS-Manager': lssm.headerVersion(),
             },
@@ -583,7 +583,7 @@
     function updateValues() {
         if (updateable) {
             $.ajax({
-                url: '/api/credits',
+                url: '/api/userinfo',
                 headers: {
                     'X-LSS-Manager': lssm.headerVersion(),
                 },

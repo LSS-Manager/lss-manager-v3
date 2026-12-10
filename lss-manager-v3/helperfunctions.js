@@ -1117,7 +1117,8 @@ if (I18n.locale == 'en_US') {
         189: ['GTLF 10000 W', 0],
         190: ['GW-Waldbrand', 0],
         191: ['Anh Waldbrand', 0],
-        192: ['AB-Waldbrand', 0]
+        192: ['AB-Waldbrand', 0],
+        193: ['ITH', 1]
     };
 }
 lssm.getVehicleNameById = function (vehicleId) {
@@ -1163,19 +1164,72 @@ lssm.car_list_printable = function (list) {
     return data;
 };
 
-lssm.get_vehicles = function (async = true, overwritePathSetting = false) {
-    let path = window.location.pathname.length;
-    if (path <= 2 || overwritePathSetting) {
-        let tmpCar = {};
+// Ruft die v2-API ab (Antwort: {result: [...]|{...}}) und fällt bei Fehlern auf v1 zurück.
+// paginated: Listen werden seitenweise per `limit`/`after` (letzte ID) geladen.
+lssm.apiRequest = function (name, async, onSuccess, paginated = true) {
+    const limit = 3000;
+    const request = (url, success, error) =>
         $.ajax({
-            url: '/api/vehicles',
+            url: url,
             method: 'GET',
             cache: true,
             async: async,
             headers: {
                 'X-LSS-Manager': lssm.headerVersion(),
             },
-            success: function (response) {
+            success: success,
+            error: error,
+        });
+    const fallback = () => request('/api/' + name, onSuccess);
+    const loadPage = function (after, collected) {
+        let url = '/api/v2/' + name;
+        if (paginated) {
+            url += '?limit=' + limit + (after ? '&after=' + after : '');
+        }
+        request(
+            url,
+            function (response) {
+                const result = response && response.result;
+                if (!paginated) {
+                    if (result && typeof result === 'object') {
+                        onSuccess(result);
+                    } else {
+                        fallback();
+                    }
+                    return;
+                }
+                if (!Array.isArray(result)) {
+                    fallback();
+                    return;
+                }
+                collected = collected.concat(result);
+                const lastId = result.length
+                    ? result[result.length - 1].id
+                    : undefined;
+                if (
+                    result.length < limit ||
+                    lastId === undefined ||
+                    lastId === after
+                ) {
+                    onSuccess(collected);
+                } else {
+                    loadPage(lastId, collected);
+                }
+            },
+            fallback
+        );
+    };
+    loadPage(undefined, []);
+};
+
+lssm.get_vehicles = function (async = true, overwritePathSetting = false) {
+    let path = window.location.pathname.length;
+    if (path <= 2 || overwritePathSetting) {
+        let tmpCar = {};
+        lssm.apiRequest(
+            'vehicles',
+            async,
+            function (response) {
                 $.each(response, function (key, car) {
                     tmpCar[car.id] = {
                         name: car.caption,
@@ -1187,8 +1241,8 @@ lssm.get_vehicles = function (async = true, overwritePathSetting = false) {
                     };
                 });
                 lssm.vehicles = tmpCar;
-            },
-        });
+            }
+        );
     }
 };
 
@@ -1204,20 +1258,16 @@ lssm.statusCount = {
 };
 
 lssm.updateStatusCount = function (async = true) {
-    $.ajax({
-        url: '/api/vehicle_states',
-        method: 'GET',
-        cache: true,
-        async: async,
-        headers: {
-            'X-LSS-Manager': lssm.headerVersion(),
-        },
-        success: function (response) {
+    lssm.apiRequest(
+        'vehicle_states',
+        async,
+        function (response) {
             for (let status in response) {
                 lssm.statusCount[status] = response[status];
             }
         },
-    });
+        false
+    );
 };
 
 // Funktion zum Updaten des FMS eigener Fzg.
@@ -1239,17 +1289,8 @@ $(document).bind(lssm.hook.postname('radioMessage'), function (event, t) {
 lssm.get_buildings = function (async = true, overwritePathSetting = false) {
     let path = window.location.pathname.length;
     if (path <= 2 || overwritePathSetting) {
-        $.ajax({
-            url: '/api/buildings',
-            method: 'GET',
-            cache: true,
-            async: async,
-            headers: {
-                'X-LSS-Manager': lssm.headerVersion(),
-            },
-            success: function (response) {
-                lssm.buildings = response;
-            },
+        lssm.apiRequest('buildings', async, function (response) {
+            lssm.buildings = response;
         });
     }
 };
