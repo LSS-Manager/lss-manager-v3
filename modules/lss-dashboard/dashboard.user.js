@@ -1,4 +1,4 @@
-I18n.translations.de_DE['lssm']['dashboard'] = {
+I18n.translations.de_DE.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Fahrzeuge",
@@ -28,7 +28,7 @@ I18n.translations.de_DE['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'thw_school'],
     nofz: "Keine Fahrzeuge vorhanden",
 }
-I18n.translations.en_US['lssm']['dashboard'] = {
+I18n.translations.en_US.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -58,7 +58,7 @@ I18n.translations.en_US['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.en_GB['lssm']['dashboard'] = {
+I18n.translations.en_GB.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -88,7 +88,7 @@ I18n.translations.en_GB['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.en_AU['lssm']['dashboard'] = {
+I18n.translations.en_AU.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -118,7 +118,7 @@ I18n.translations.en_AU['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.es_ES['lssm']['dashboard'] = {
+I18n.translations.es_ES.lssm.dashboard = {
     name: "Tablero de mandos",
     vehicles: {
         name: "Vehículos",
@@ -148,7 +148,7 @@ I18n.translations.es_ES['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.cs_CZ['lssm']['dashboard'] = {
+I18n.translations.cs_CZ.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -178,7 +178,7 @@ I18n.translations.cs_CZ['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.sv_SE['lssm']['dashboard'] = {
+I18n.translations.sv_SE.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "fordon",
@@ -208,7 +208,7 @@ I18n.translations.sv_SE['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.da_DK['lssm']['dashboard'] = {
+I18n.translations.da_DK.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -238,7 +238,7 @@ I18n.translations.da_DK['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.nb_NO['lssm']['dashboard'] = {
+I18n.translations.nb_NO.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -268,7 +268,7 @@ I18n.translations.nb_NO['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.it_IT['lssm']['dashboard'] = {
+I18n.translations.it_IT.lssm.dashboard = {
     name: "Cruscotto",
     vehicles: {
         name: "Veicoli",
@@ -298,7 +298,7 @@ I18n.translations.it_IT['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "Nessun veicolo trovato",
 }
-I18n.translations.fr_FR['lssm']['dashboard'] = {
+I18n.translations.fr_FR.lssm.dashboard = {
     name: "Tableau de bord",
     vehicles: {
         name: "Véhicules",
@@ -328,7 +328,7 @@ I18n.translations.fr_FR['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "Aucun véhicule trouvé",
 }
-I18n.translations.pt_PT['lssm']['dashboard'] = {
+I18n.translations.pt_PT.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -358,7 +358,7 @@ I18n.translations.pt_PT['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.ko_KR['lssm']['dashboard'] = {
+I18n.translations.ko_KR.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -388,7 +388,7 @@ I18n.translations.ko_KR['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.ro_RO['lssm']['dashboard'] = {
+I18n.translations.ro_RO.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Vehicles",
@@ -418,7 +418,7 @@ I18n.translations.ro_RO['lssm']['dashboard'] = {
     categories_data_school: ['fw_school', 'rd_school', 'pol_school', 'kh_clinic'],
     nofz: "No vehicles found",
 }
-I18n.translations.nl_NL['lssm']['dashboard'] = {
+I18n.translations.nl_NL.lssm.dashboard = {
     name: "Dashboard",
     vehicles: {
         name: "Voertuigen",

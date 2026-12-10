@@ -1117,7 +1117,8 @@ if (I18n.locale == 'en_US') {
         189: ['GTLF 10000 W', 0],
         190: ['GW-Waldbrand', 0],
         191: ['Anh Waldbrand', 0],
-        192: ['AB-Waldbrand', 0]
+        192: ['AB-Waldbrand', 0],
+        193: ['ITH', 1]
     };
 }
 lssm.getVehicleNameById = function (vehicleId) {
